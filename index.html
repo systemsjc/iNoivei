@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iNoivei - Simples e Inesquecível</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #283618; /* Verde Profundo */
+            --accent: #bc6c25; /* Ouro Terroso */
+            --bg: #fefae0; /* Creme Suave */
+            --white: #ffffff;
+            --text: #283618;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Cabeçalho com Logo e Slogan */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--white);
+        }
+
+        .logo-img {
+            max-width: 120px; /* Ajuste o tamanho da sua logo aqui */
+            margin-bottom: 15px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .slogan {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Banner Hero Elegante */
+        .hero {
+            position: relative;
+            height: 60vh;
+            background: url('foto-noivos.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: -50px;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));
+        }
+
+        /* Container Principal */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        /* Cards Estilo Moderno */
+        .card {
+            background: var(--white);
+            border-radius: 2px; /* Bordas retas para um look mais arquitetônico e moderno */
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            border-top: 4px solid var(--primary);
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        /* Video Player */
+        .video-box {
+            width: 100%;
+            background: #000;
+            line-height: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        /* Countdown Style */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+        }
+
+        .timer-unit span {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        .timer-unit p {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Form Estilizado */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .rsvp-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .rsvp-options label {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        .rsvp-options input {
+            display: none;
+        }
+
+        .option-box {
+            display: block;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        input:checked + .option-box {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+        }
+
+        .btn-maps {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            margin-top: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo-inoivei.png" alt="Logo iNoivei" class="logo-img">
+        <h1>iNoivei</h1>
+        <p class="slogan">Simples para você, inesquecível para nós.</p>
+    </header>
+
+    <section class="hero"></section>
+
+    <div class="container">
+
+        <div class="card">
+            <h2>Nosso Convite</h2>
+            <div class="video-box">
+                <video controls poster="foto-noivos.jpg">
+                    <source src="video-convite.mp4" type="video/mp4">
+                    Seu navegador não suporta vídeos.
+                </video>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>O Grande Dia</h2>
+            <div class="timer-grid">
+                <div class="timer-unit"><span id="days">00</span><p>Dias</p></div>
+                <div class="timer-unit"><span id="hours">00</span><p>Horas</p></div>
+                <div class="timer-unit"><span id="minutes">00</span><p>Minutos</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Confirmar Presença</h2>
+            <form id="rsvp-form">
+                <div class="input-group">
+                    <label>Seu Nome Completo</label>
+                    <input type="text" id="guest-name" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Você irá ao evento?</label>
+                    <div class="rsvp-options">
+                        <label>
+                            <input type="radio" name="confirm" value="sim" checked>
+                            <span class="option-box">SIM</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="confirm" value="nao">
+                            <span class="option-box">NÃO</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group" id="guests-field">
+                    <label>Acompanhantes</label>
+                    <input type="number" id="guest-count" placeholder="Ex: 2" value="0">
+                </div>
+
+                <button type="submit" class="btn">Confirmar Agora</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>O Local</h2>
+            <p style="text-align: center; margin-bottom: 20px; font-size: 0.9rem;">
+                <strong>Chácara Recanto do Sol</strong><br>
+                Estrada do Cajuru, S/N - São José dos Campos
+            </p>
+            <a href="https://maps.google.com" target="_blank" class="btn btn-maps">Ver Rota no GPS</a>
+        </div>
+
+        <footer>
+            PROJETO iNOIVEI &copy; 2026 - TODOS OS DIREITOS RESERVADOS
+        </footer>
+
+    </div>
+
+    <script>
+        // Lógica de exibir/esconder acompanhantes
+        const radios = document.querySelectorAll('input[name="confirm"]');
+        const field = document.getElementById('guests-field');
+        
+        radios.forEach(r => {
+            r.addEventListener('change', (e) => {
+                field.style.display = e.target.value === 'nao' ? 'none' : 'block';
+            });
+        });
+
+        // Simulação de RSVP
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Recebemos sua confirmação! Obrigado por fazer parte da nossa história.');
+        });
+
+        // Contagem Regressiva
+        const weddingDate = new Date().getTime() + (100 * 24 * 60 * 60 * 1000); 
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        }, 1000);
+    </script>
+</body>
+</html>
